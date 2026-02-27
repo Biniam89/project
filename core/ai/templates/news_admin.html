@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>News Admin</h1>
+<a href="{% url 'news_url' %}">View site</a>
+<ul>
+  {% for a in articles %}
+    <li>
+      {{ a.title }} - <a href="{% url 'article_edit_url' a.id %}">Edit</a> - <a href="{% url 'delete_news_url' a.id %}">Delete</a>
+    </li>
+  {% empty %}
+    <li>No articles.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

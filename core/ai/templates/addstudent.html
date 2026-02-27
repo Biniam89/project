@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h2>Add Students</h2>
+  <div class="row">
+    {% for s in students %}
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ s.name }}</h5>
+          <p class="card-text"><strong>Course:</strong> {{ s.course }}</p>
+          {% if s.interest %}<p class="card-text"><strong>Interest:</strong> {{ s.interest }}</p>{% endif %}
+          {% if s.aspiration %}<p class="card-text"><strong>Aspiration:</strong> {{ s.aspiration }}</p>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No students yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

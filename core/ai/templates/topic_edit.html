@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h3>Edit Topic</h3>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+        <div class="mb-3">
+            {% if topic.image %}
+                <p>Current image:</p>
+                <img src="{{ topic.image.url }}" style="max-width:200px;max-height:140px;object-fit:cover;" alt="{{ topic.title }}">
+            {% endif %}
+        </div>
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-secondary" href="{% url 'topics_admin_url' %}">Back</a>
+    </form>
+</div>
+{% endblock %}

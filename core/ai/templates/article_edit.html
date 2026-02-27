@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Edit Article</h1>
+<form method="post">
+  {% csrf_token %}
+  <label>Title</label><br />
+  <input type="text" name="title" value="{{ article.title }}" /><br />
+  <label>Category</label><br />
+  <input list="cats" name="category" value="{{ article.category.name if article.category }}" />
+  <datalist id="cats">
+    {% for c in categories %}
+      <option value="{{ c.name }}">
+    {% endfor %}
+  </datalist>
+  <br />
+  <label>Content</label><br />
+  <textarea name="content">{{ article.content }}</textarea><br />
+  <label>Visible</label>
+  <input type="checkbox" name="visible" value="1" {% if article.visible %}checked{% endif %} /><br />
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

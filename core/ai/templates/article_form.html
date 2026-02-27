@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% if article %}Edit{% else %}New{% endif %} Article</h1>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div class="row">
+    <div class="col-md-8">
+      {{ form.as_p }}
+    </div>
+    <div class="col-md-4">
+      <h6>Current image</h6>
+      {% if article and article.image %}
+        <img src="{{ article.image.url }}" class="img-fluid img-thumbnail" alt="{{ article.title }}" />
+      {% else %}
+        <div class="text-muted">No image uploaded.</div>
+      {% endif %}
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary mt-3">Save</button>
+</form>
+{% endblock %}

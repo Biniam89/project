@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Edit Quiz</h3>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary" type="submit">Save</button> <a class="btn btn-secondary" href="{% url 'quizzes_admin_url' %}">Back</a></form>
+</div>
+{% endblock %}

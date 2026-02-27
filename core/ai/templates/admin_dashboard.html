@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p>Quick links:</p>
+<ul>
+  <li><a href="{% url 'manage_list' 'articles' %}">Manage Articles</a></li>
+  <li><a href="{% url 'manage_list' 'categories' %}">Manage Categories</a></li>
+  <li><a href="{% url 'manage_list' 'authors' %}">Manage Authors</a></li>
+  <li><a href="{% url 'manage_list' 'comments' %}">Manage Comments</a></li>
+  <li><a href="{% url 'manage_list' 'contacts' %}">Manage Contacts</a></li>
+</ul>
+<h2>Recent articles</h2>
+<ul>
+  {% for a in articles %}
+    <li>{{ a.title }} - <a href="{% url 'manage_edit' 'articles' a.id %}">Edit</a></li>
+  {% empty %}
+    <li>No recent articles.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

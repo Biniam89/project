@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h3>Edit Subject</h3>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-md-8">
+                {{ form.as_p }}
+            </div>
+            <div class="col-md-4">
+                <h6>Current image</h6>
+                {% if subject.image %}
+                    <img src="{{ subject.image.url }}" alt="{{ subject.name }}" class="img-fluid img-thumbnail" />
+                {% else %}
+                    <div class="text-muted">No image uploaded.</div>
+                {% endif %}
+            </div>
+        </div>
+        <button class="btn btn-primary mt-3" type="submit">Save</button>
+        <a class="btn btn-secondary mt-3" href="{% url 'subjects_admin_url' %}">Back</a>
+    </form>
+</div>
+{% endblock %}
